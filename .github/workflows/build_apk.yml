@@ -60,7 +60,11 @@ jobs:
         run: |
           gradle wrapper --gradle-version 8.7
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/app/release-key.jks" \
+            -Pandroid.injected.signing.store.password="${KEYSTORE_PASSWORD:-Ashok@1234}" \
+            -Pandroid.injected.signing.key.alias="${KEY_ALIAS:-ashok_key}" \
+            -Pandroid.injected.signing.key.password="${KEY_PASSWORD:-Ashok@1234}"
 
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
