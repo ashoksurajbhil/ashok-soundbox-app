@@ -23,12 +23,14 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Generate Project Files & Fix XML
+      - name: Generate Project Files & Fix Resources
         run: |
           chmod +x setup.sh
           bash setup.sh
           mkdir -p app/src/main/res/values
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">ASHOK SOUNDBOX</string>\n</resources>\n' > app/src/main/res/values/strings.xml
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="primary">#0D47A1</color>\n    <color name="white">#FFFFFF</color>\n</resources>\n' > app/src/main/res/values/colors.xml
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <style name="Theme.AshokSoundbox" parent="Theme.Material3.DayNight.NoActionBar">\n        <item name="colorPrimary">#0D47A1</item>\n        <item name="android:statusBarColor">#0D47A1</item>\n    </style>\n</resources>\n' > app/src/main/res/values/themes.xml
 
       - name: Prepare Release Keystore
         env:
