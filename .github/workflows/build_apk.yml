@@ -23,10 +23,12 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Generate Project Files from setup.sh
+      -       - name: Generate Project Files from setup.sh
         run: |
           chmod +x setup.sh
           bash setup.sh
+          mkdir -p app/src/main/res/values
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">ASHOK SOUNDBOX</string>\n</resources>\n' > app/src/main/res/values/strings.xml
 
       - name: Prepare Release Keystore
         env:
